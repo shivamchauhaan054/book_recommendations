@@ -42,39 +42,7 @@ After that, checkout the [examples gallery](https://docs.agno.com/examples/use-c
 - Community forum: <a href="https://community.agno.com/" target="_blank" rel="noopener noreferrer">community.agno.com</a>
 - Discord: <a href="https://discord.gg/4MtYHHrgA8" target="_blank" rel="noopener noreferrer">discord</a>
 
-## Example
 
-Here’s an example of an Agent that connects to an MCP server, manages conversation state in a database, is served using a FastAPI application that you can chat with using the [AgentOS UI](https://os.agno.com).
-
-```python agno_agent.py
-from agno.agent import Agent
-from agno.db.sqlite import SqliteDb
-from agno.models.anthropic import Claude
-from agno.os import AgentOS
-from agno.tools.mcp import MCPTools
-
-# ************* Create Agent *************
-agno_agent = Agent(
-    name="Agno Agent",
-    model=Claude(id="claude-sonnet-4-5"),
-    # Add a database to the Agent
-    db=SqliteDb(db_file="agno.db"),
-    # Add the Agno MCP server to the Agent
-    tools=[MCPTools(transport="streamable-http", url="https://docs.agno.com/mcp")],
-    # Add the previous session history to the context
-    add_history_to_context=True,
-    markdown=True,
-)
-
-
-# ************* Create AgentOS *************
-agent_os = AgentOS(agents=[agno_agent])
-# Get the FastAPI app for the AgentOS
-app = agent_os.get_app()
-
-# ************* Run AgentOS *************
-if __name__ == "__main__":
-    agent_os.serve(app="agno_agent:app", reload=True)
 ```
 
 ## AgentOS - Production Runtime for Multi-Agent Systems
@@ -199,7 +167,7 @@ To measure memory usage, we use the `tracemalloc` library. We first calculate a 
 
 We recommend running the evaluation yourself on your own machine, and digging into the code to see how it works. If we've made a mistake, please let us know.
 
-### Results
+f### Results
 
 Taking Agno as the baseline, we can see that:
 
@@ -217,15 +185,3 @@ Exact numbers from the benchmark:
 
 > [!NOTE]
 > Agno agents are designed for performance and while we share benchmarks against other frameworks, we should be mindful that accuracy and reliability are more important than speed.
-
-## Contributions
-
-We welcome contributions, read our [contributing guide](https://github.com/agno-agi/agno/blob/v2.0/CONTRIBUTING.md) to get started.
-
-## Telemetry
-
-Agno logs which model an agent used so we can prioritize updates to the most popular providers. You can disable this by setting `AGNO_TELEMETRY=false` in your environment.
-
-<p align="left">
-  <a href="#top">⬆️ Back to Top</a>
-</p>
